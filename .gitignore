@@ -1,0 +1,55 @@
+# BORZ MEDIA STUDIO — медиафайлы хранятся ТОЛЬКО на Google Drive.
+# В GitHub попадают только тексты: сценарии, монтажные листы, субтитры, скрипты, документация.
+
+# Видео
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.m4v
+*.avi
+*.mkv
+*.webm
+*.mxf
+*.braw
+*.insv
+
+# Аудио
+*.wav
+*.WAV
+*.mp3
+*.m4a
+*.aac
+*.aif
+*.aiff
+*.flac
+
+# Фото и тяжёлая графика
+*.jpg
+*.JPG
+*.jpeg
+*.heic
+*.HEIC
+*.png
+*.dng
+*.DNG
+*.psd
+*.tif
+*.tiff
+*.gif
+
+# Проекты монтажа и рендер-кэш
+*.aep
+*.prproj
+*.drp
+*.fcpbundle/
+*.lumaproj
+*.lut-cache
+*_cache/
+Render Files/
+
+# Временное
+*.tmp
+.DS_Store
+Thumbs.db
+._*

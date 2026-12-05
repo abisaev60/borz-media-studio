@@ -1,0 +1,25 @@
+[Script Info]
+; BORZ MEDIA STUDIO — стиль субтитров для Reels 1080x1920
+; Координаты и размеры заданы в пикселях кадра 1080x1920.
+Title: BORZ Reels Subtitles
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+; Основной стиль: белый, чёрная обводка, по центру кадра (Alignment 5 = центр)
+Style: BORZ,Montserrat,72,&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,2,5,120,160,0,1
+; Акцент (хук, CTA): жёлтый. Цвета в ASS записываются как &HAABBGGRR
+Style: BORZ_ACCENT,Montserrat,84,&H0000D7FF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,5,120,160,0,1
+; Нижний вариант: над безопасной зоной (низ 400 px занят интерфейсом Instagram)
+Style: BORZ_LOW,Montserrat,64,&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,2,2,120,160,480,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.50,BORZ_ACCENT,,0,0,0,,{\fad(80,0)\t(0,120,\fscx110\fscy110)\t(120,200,\fscx100\fscy100)}ГЛАВНЫЙ ВОПРОС?
+Dialogue: 0,0:00:01.50,0:00:03.00,BORZ,,0,0,0,,{\fad(80,0)}Интрига —\Nвторой строкой
+Dialogue: 0,0:00:03.00,0:00:05.50,BORZ,,0,0,0,,{\fad(80,0)}Текст {\c&H0000D7FF&}акцентным{\c&H00FFFFFF&} словом
+Dialogue: 0,0:00:33.00,0:00:35.50,BORZ_ACCENT,,0,0,0,,{\fad(80,120)}ПОДПИШИСЬ НА BORZ
