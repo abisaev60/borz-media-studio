@@ -76,6 +76,7 @@ GitHub:  08_EXPORTS/EXPORT_LOG.md                          ← запись об
 | 4 | Создание анимаций | [docs/04_ANIMATIONS.md](docs/04_ANIMATIONS.md) | `07_GRAPHICS/ANIMATION_SPEC_TEMPLATE.md` |
 | 5 | Обработка видео через FFmpeg | [docs/05_FFMPEG.md](docs/05_FFMPEG.md) | `09_TOOLS/ffmpeg/*.sh` |
 | 6 | Экспорт вертикальных видео 9:16 | [docs/06_EXPORT_9x16.md](docs/06_EXPORT_9x16.md) | `09_TOOLS/ffmpeg/reels_export.sh`, `08_EXPORTS/EXPORT_LOG.md` |
+| 🔎 | Анализ видео + версии 9:16 одной командой | [docs/BORZ_ANALYZE_IPHONE.md](docs/BORZ_ANALYZE_IPHONE.md) | `09_TOOLS/ffmpeg/borz_analyze.sh` |
 | 📱 | Работа с iPhone 16 Pro Max | [docs/IPHONE_16_PRO_MAX.md](docs/IPHONE_16_PRO_MAX.md) | — |
 
 ---

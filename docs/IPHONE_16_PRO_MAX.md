@@ -109,11 +109,13 @@ CapCut → выберите клип → **ключевой кадр** (◇) →
 
 ### 5 — FFmpeg в a-Shell
 
+> Главный инструмент — `borz_analyze.sh`: одна команда собирает информацию о видео, кадры, версии 9:16 и прокси. Подробная пошаговая инструкция: **[BORZ_ANALYZE_IPHONE.md](BORZ_ANALYZE_IPHONE.md)**.
+
 **Первая настройка (один раз):**
 
 ```sh
 mkdir -p ~/Documents/borz && cd ~/Documents/borz
-for s in probe reels_export scene_detect burn_subtitles; do
+for s in borz_analyze probe reels_export scene_detect burn_subtitles; do
   curl -L -o $s.sh https://raw.githubusercontent.com/abisaev60/borz-media-studio/claude/borz-media-project-structure-f2f2kc/09_TOOLS/ffmpeg/$s.sh
 done
 ls
