@@ -53,3 +53,12 @@ Render Files/
 .DS_Store
 Thumbs.db
 ._*
+
+# Remotion: зависимости, медиа, рендеры и личные тексты роликов
+09_TOOLS/remotion/node_modules/
+09_TOOLS/remotion/public/
+09_TOOLS/remotion/out/
+09_TOOLS/remotion/src/edit.json
+*.ttf
+*.otf
+*.tflite

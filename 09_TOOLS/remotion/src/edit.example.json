@@ -1,0 +1,19 @@
+{
+  "fps": 25,
+  "durationInFrames": 116,
+  "clip": "clip.mp4",
+  "personDir": "person",
+  "accent": "#B01020",
+  "grade": "contrast(1.18) saturate(1.25) brightness(0.92)",
+  "punch": 94,
+  "flashes": [41, 94],
+  "behind": [
+    {"at": 41, "to": 78, "text": "СЛОВО", "color": "rgba(255,255,255,.95)", "size": 330, "y": 560},
+    {"at": 94, "to": 116, "text": "АКЦЕНТ", "color": "accent", "size": 186, "y": 650}
+  ],
+  "lines": [
+    {"y": 1020, "from": 0, "to": 41, "words": [{"at": 0, "text": "маленькая строка", "style": "script"}]},
+    {"y": 1120, "from": 0, "to": 41, "words": [{"at": 20, "text": "КРУПНОЕ", "style": "big"}, {"at": 25, "text": "СЛОВО", "style": "accent"}]}
+  ],
+  "pixels": [{"at": 25, "to": 41, "seed": 1}, {"at": 94, "to": 116, "seed": 2}]
+}
