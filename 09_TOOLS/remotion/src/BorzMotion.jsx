@@ -12,6 +12,7 @@ export const ff = `
 @font-face{font-family:'Druk';src:url(${staticFile('fonts/DrukCyr-Medium.ttf')});}
 @font-face{font-family:'InterSB';src:url(${staticFile('fonts/Inter-SemiBold.ttf')});}
 @font-face{font-family:'Serif';src:url(${staticFile('fonts/Playfair-SemiBoldItalic.ttf')});}
+@font-face{font-family:'MMed';src:url(${staticFile('fonts/Montserrat-Medium.ttf')});}
 @font-face{font-family:'MItalic';src:url(${staticFile('fonts/Montserrat-MediumItalic.ttf')});}`;
 /* Playfair has no Chechen palochka (Ӏ): the browser takes that glyph from Montserrat Italic */
 export const cl = () => ({extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -19,9 +20,11 @@ export const EZ = Easing.bezier(0.2, 0.7, 0.2, 1);
 export const ease = (f, a, b) => interpolate(f, [a, b], [0, 1], {...cl(), easing: EZ});
 export const fade = (f, to, n = 4) => interpolate(f, [to - n, to], [1, 0], cl());
 
-export const big = {fontFamily: 'MBlack', fontSize: 112, color: 'white', letterSpacing: -2, textShadow: '0 8px 30px rgba(0,0,0,.55)'};
+export const big = {fontFamily: 'MBlack', fontSize: 94, color: 'white', letterSpacing: -2, textShadow: '0 8px 30px rgba(0,0,0,.55)'};
 export const acc = {...big, color: RED};
-export const scr = {fontFamily: "'Serif', 'MItalic'", fontStyle: 'italic', fontSize: 84, color: 'white', letterSpacing: -1, textShadow: '0 6px 22px rgba(0,0,0,.6)'};
+/* small lowercase line: Montserrat Medium (user asked to replace the serif italic) */
+export const scr = {fontFamily: 'MMed', fontSize: 58, color: 'white', letterSpacing: 0, textShadow: '0 4px 18px rgba(0,0,0,.65)'};
+export const serif = {fontFamily: "'Serif', 'MItalic'", fontStyle: 'italic', fontSize: 72, color: 'white', letterSpacing: -1, textShadow: '0 6px 22px rgba(0,0,0,.6)'};
 
 /* smoothed head track: [cx, cy, r] */
 export const track = (data, f) => {
@@ -224,3 +227,30 @@ export const Glyph = ({size, grad}) => {
   </svg>;
 };
 
+
+/* Word behind the person that sits IN the shot: vertical colour gradient, the person's soft shadow falls on the letters,
+   slight focus blur to match the background. person = cut-out folder, frames p_0000.png… (local frames) */
+export const BehindReal = ({at, to, text, y, size, person, len, font = 'Druk', c1 = '#C9182B', c2 = '#5E0610', shadow = [22, 26]}) => {
+  const f = useCurrentFrame();
+  if (f < at || f >= to) return null;
+  const s = ease(f, at, at + 14), id = `br${at}${text.length}`;
+  const src = staticFile(`${person}/p_${String(Math.min(f, len - 1)).padStart(4, '0')}.png`);
+  const k = 1.08 - 0.08 * s;
+  const T = (props) => <text x="540" y={y} textAnchor="middle" fontFamily={font} fontSize={size} letterSpacing="2" {...props}>{text}</text>;
+  return <svg width="1080" height="1920" style={{position: 'absolute', left: 0, top: 0, opacity: s * fade(f, to, 6), filter: `blur(${0.8 + 14 * (1 - s)}px)`}}>
+    <defs>
+      <linearGradient id={id + 'g'} x1="0" y1={y - size * 0.75} x2="0" y2={y} gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor={c1}/><stop offset="1" stopColor={c2}/></linearGradient>
+      <clipPath id={id + 'c'}><T/></clipPath>
+      <filter id={id + 'f'} x="-10%" y="-10%" width="120%" height="120%">
+        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.75 0"/><feGaussianBlur stdDeviation="16"/></filter>
+      <filter id={id + 'd'} x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="22" floodColor="#000" floodOpacity="0.35"/></filter>
+    </defs>
+    <g transform={`translate(540 ${y}) scale(${k}) translate(-540 ${-y})`}>
+      <T fill={`url(#${id}g)`} filter={`url(#${id}d)`}/>
+      <g clipPath={`url(#${id}c)`}>
+        <image href={src} x={shadow[0]} y={shadow[1]} width="1080" height="1920" filter={`url(#${id}f)`}/>
+      </g>
+    </g>
+  </svg>;
+};
