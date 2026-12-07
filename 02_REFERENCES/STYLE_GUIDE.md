@@ -160,7 +160,8 @@
 | Карточки, ярлыки, ник | Inter SemiBold |
 
 Есть у пользователя и подходят (кириллица есть): Benzin, Bezier Sans, Dela Gothic, Comfortaa, Caviar Dreams, Mr Lonely, Disruptors Script, Pacifico, Soledago, Majestic, Digital Pixel.
-Без кириллицы: Bebas, Cremona. Baystar Script — только личное использование (на обложки/рекламу нельзя).
+Без кириллицы: Bebas, Cremona.
+**Чеченская палочка Ӏ** есть в Montserrat, Druk, Benzin, Inter; нет в Playfair и Unbounded — для курсива подключён запасной Montserrat Italic (браузер берёт Ӏ из него). Цифру «1» внутри слов показывать как Ӏ. Baystar Script — только личное использование (на обложки/рекламу нельзя).
 
 ### Приёмы (что нравится)
 - Хук в первые 0–3 с, ролик начинается **сразу с речи** (паузу в начале обрезать).

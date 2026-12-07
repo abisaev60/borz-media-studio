@@ -11,7 +11,9 @@ export const ff = `
 @font-face{font-family:'UBlack';src:url(${staticFile('fonts/Unbounded-Black.ttf')});}
 @font-face{font-family:'Druk';src:url(${staticFile('fonts/DrukCyr-Medium.ttf')});}
 @font-face{font-family:'InterSB';src:url(${staticFile('fonts/Inter-SemiBold.ttf')});}
-@font-face{font-family:'Serif';src:url(${staticFile('fonts/Playfair-SemiBoldItalic.ttf')});}`;
+@font-face{font-family:'Serif';src:url(${staticFile('fonts/Playfair-SemiBoldItalic.ttf')});}
+@font-face{font-family:'MItalic';src:url(${staticFile('fonts/Montserrat-MediumItalic.ttf')});}`;
+/* Playfair has no Chechen palochka (Ӏ): the browser takes that glyph from Montserrat Italic */
 export const cl = () => ({extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 export const EZ = Easing.bezier(0.2, 0.7, 0.2, 1);
 export const ease = (f, a, b) => interpolate(f, [a, b], [0, 1], {...cl(), easing: EZ});
@@ -19,7 +21,7 @@ export const fade = (f, to, n = 4) => interpolate(f, [to - n, to], [1, 0], cl())
 
 export const big = {fontFamily: 'MBlack', fontSize: 112, color: 'white', letterSpacing: -2, textShadow: '0 8px 30px rgba(0,0,0,.55)'};
 export const acc = {...big, color: RED};
-export const scr = {fontFamily: 'Serif', fontStyle: 'italic', fontSize: 84, color: 'white', letterSpacing: -1, textShadow: '0 6px 22px rgba(0,0,0,.6)'};
+export const scr = {fontFamily: "'Serif', 'MItalic'", fontStyle: 'italic', fontSize: 84, color: 'white', letterSpacing: -1, textShadow: '0 6px 22px rgba(0,0,0,.6)'};
 
 /* smoothed head track: [cx, cy, r] */
 export const track = (data, f) => {
@@ -69,7 +71,7 @@ export const Arc = ({data, at, to, text, size = 58, color = 'white', gap = 1.55,
     filter: `blur(${6 * (1 - s)}px) drop-shadow(0 4px 14px rgba(0,0,0,.6))`}}>
     <defs><path id={id} d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}/></defs>
     <g transform={`rotate(${rot} ${cx} ${cy})`}>
-      <text fontFamily="Serif" fontStyle="italic" fontSize={size} fill={color} letterSpacing="1">
+      <text fontFamily="Serif, MItalic" fontStyle="italic" fontSize={size} fill={color} letterSpacing="1">
         <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">{text}</textPath></text>
     </g>
   </svg>;
